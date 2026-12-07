@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c1118">
+  <meta name="description" content="Tiến độ các tài khoản Albion: gather, nguyên liệu, silver và tutorial.">
+  <title>Trackstats · Albion Fleet</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Trackstats trang chủ"><span class="brand-icon">t</span>trackstats<span class="brand-tag">ALBION</span></a>
+      <div class="top-actions"><span id="sync-status" class="sync"><i></i>Đang kết nối</span><button id="refresh" class="icon-button" aria-label="Cập nhật dữ liệu">↻</button></div>
+    </header>
+    <main>
+      <div class="page-heading"><div><div class="eyebrow">ASIA SERVER / FLEET OVERVIEW</div><h1>Mọi acc. Một góc nhìn.</h1><p>Silver, nguyên liệu và hành trình ra khỏi đảo.</p></div><div class="heading-meta"><span class="muted">Biên nhận gần nhất</span><strong id="last-observed">—</strong><span id="runner-state" class="pill">Đang tải</span></div></div>
+      <div id="connection-error" class="notice" hidden></div>
+      <section class="metrics" aria-label="Số liệu tổng quan">
+        <article class="metric"><div class="metric-label">SỐ DƯ SILVER <span class="tiny-icon">◈</span></div><strong id="silver">—</strong><div id="silver-exact" class="metric-sub">Số dư do server xác nhận</div><svg id="silver-spark" class="sparkline" viewBox="0 0 240 36" aria-hidden="true"></svg></article>
+        <article class="metric"><div class="metric-label">NGUYÊN LIỆU TRONG TÚI <span class="tiny-icon">▱</span></div><strong id="in-bag">—</strong><div id="total-gathered" class="metric-sub">—</div><div id="material-mini" class="material-mini"></div></article>
+        <article class="metric"><div class="metric-label">TUTORIAL HOÀN TẤT <span class="tiny-icon">⚑</span></div><strong id="tutorial-total">—<small> / 10</small></strong><div class="metric-sub">Xác nhận bằng lần vào Forest Cross</div><div class="progress"><span id="tutorial-progress"></span></div></article>
+        <article class="metric"><div class="metric-label">LƯỢT CHẠY <span class="tiny-icon">↗</span></div><strong id="wave-number">—</strong><div id="wave-detail" class="metric-sub">—</div><div id="wave-dots" class="wave-dots"></div></article>
+      </section>
+      <section class="middle-grid">
+        <article class="panel gather-panel"><div class="panel-title"><h2><span class="status-dot"></span>Acc gather</h2><span id="gather-status" class="pill">—</span></div><div class="gather-heading"><div><h3 id="gather-location">—</h3><p id="gather-task">Đang tải dữ liệu gần nhất</p></div><div class="hp-block"><span>HP <b id="hp-text">—</b></span><div class="progress hp"><span id="hp-progress"></span></div></div></div><div class="equipment-grid"><div class="equipment"><span class="equipment-icon">▣</span><div><b>Bag T2</b><span id="bag-state">—</span></div></div><div class="equipment"><span class="equipment-icon">♞</span><div><b>Thú cưỡi</b><span id="mount-state">—</span></div></div><div class="equipment ox"><span class="equipment-icon">♜</span><div><b>Trâu T3 <span id="ox-percent" class="accent">—</span></b><span id="ox-state">Đang tích fame mở khóa</span><div class="progress"><span id="ox-progress"></span></div></div></div></div><div class="gather-footer"><span id="load-state">—</span><span id="gather-error" class="warning"></span></div></article>
+        <article class="panel balance-panel"><div class="panel-title"><h2>Dòng silver</h2><span class="muted small">Theo biên nhận từng lượt</span></div><div class="balance-totals"><div><span>Thu bán sau thuế</span><b id="sold-net">—</b></div><div><span>Chi trang bị</span><b id="equipment-cost">—</b></div></div><div class="chart-wrap"><svg id="balance-chart" viewBox="0 0 560 128" role="img" aria-label="Số dư silver qua các lượt chạy"></svg></div><div class="chart-caption"><span id="chart-start">—</span><span id="chart-end">—</span></div></article>
+      </section>
+      <section class="panel accounts-panel"><div class="panel-title accounts-title"><div><h2>Tiến độ từng acc <span class="count">10</span></h2><p>Đang chạy và trạng thái lần chốt gần nhất được hiển thị riêng.</p></div><div class="filters" role="group" aria-label="Lọc tài khoản"><button data-filter="all" class="active">Tất cả</button><button data-filter="running">Đang chạy</button><button data-filter="attention">Cần kiểm tra <span id="attention-count"></span></button></div></div><div class="table-scroll"><table><thead><tr><th>TÀI KHOẢN</th><th>TRẠNG THÁI</th><th>NHIỆM VỤ / CÔNG VIỆC</th><th>KHU VỰC</th><th>HP</th><th>CẬP NHẬT</th></tr></thead><tbody id="accounts"><tr><td colspan="6" class="empty">Đang đọc tiến độ…</td></tr></tbody></table></div><div class="table-footer"><span id="accounts-summary">—</span><span>Quest hiển thị theo trạng thái server</span></div></section>
+      <section class="bottom-grid"><article class="panel"><div class="panel-title"><h2>Nguyên liệu đang giữ</h2><span class="muted small">Chưa quy đổi thành silver</span></div><div id="materials" class="materials-list"></div></article><article class="panel"><div class="panel-title"><h2>Giao dịch đã xác nhận</h2><span id="sale-visits" class="muted small">—</span></div><div id="transactions" class="transaction-list"></div></article></section>
+    </main>
+    <footer><span>trackstats <span class="footer-separator">/</span> Albion Fleet</span><span id="publication-status">Đồng bộ tự động · GitHub Pages miễn phí</span></footer>
+  </div>
+</body>
+</html>
