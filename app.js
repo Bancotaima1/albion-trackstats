@@ -10,6 +10,7 @@ const names = {T1_WOOD:'Gỗ T1', T2_WOOD:'Gỗ T2', T1_ROCK:'Đá T1', T2_ROCK:
 const phases = {'first-steps':'Làm quen trên bãi biển',lighthouse:'Hải đăng',resources:'Thu thập nguyên liệu',forge:'Rèn kiếm','first-combat':'Chiến đấu đầu tiên','first-exit':'Rời đảo đầu','accept-offer':'Nhận nhiệm vụ',captain:'Gặp thuyền trưởng',market:'Mua và cưỡi lừa',tools:'Chế tạo dụng cụ','forest-enter':'Vào khu rừng','forest-gather':'Thu gỗ và da','forest-leave':'Rời khu rừng','forest-turn-in':'Trả quest khu rừng','mountain-enter':'Vào vùng núi','mountain-gather':'Thu quặng và sợi','mountain-leave':'Rời vùng núi','mountain-turn-in':'Trả quest vùng núi',refine:'Tinh luyện nguyên liệu','camp-enter':'Vào trại địch','camp-combat':'Chiến đấu tại trại','camp-scout':'Khám phá trại','camp-leave':'Rời trại','camp-turn-in':'Trả quest trại','bow-enter':'Tìm nguyên liệu cung','bow-gather':'Thu nguyên liệu cung','bow-craft':'Chế tạo cung',gear:'Trang bị giáp','finale-enter':'Vào trận cuối','finale-scout':'Khám phá trận cuối','finale-combat':'Chiến đấu cuối','finale-turn-in':'Trả quest cuối',journey:'Đi Forest Cross','verify-exit':'Xác nhận hoàn tất','gather-resources':'Thu thập tài nguyên','return-city-to-sell':'Về thành để bán','sell-and-equip':'Bán nguyên liệu, trang bị','leave-city-to-gather':'Rời thành để gather'};
 const states = {running:'Đang chạy',attention:'Cần kiểm tra',waiting:'Chờ lượt mới',complete:'Hoàn tất'};
 phases['replace-worn-tools'] = 'Thay dụng cụ mòn';
+phases['repair-worn-tools'] = 'Sửa dụng cụ mòn';
 let snapshot, filter = 'all', busy = false, config = {dataUrl:'stats.json',refreshSeconds:60};
 
 function graph(id, values, large = false) {
@@ -65,6 +66,11 @@ function render(data) {
   $('materials').innerHTML = Object.entries(g.materials).filter(([,n]) => n > 0).map(([name,n]) => `<div class="material-row"><span class="resource-icon ${name.includes('WOOD') ? 'wood' : name.includes('ROCK') ? 'rock' : ''}">${name.includes('WOOD') ? '❯' : '◆'}</span><span>${esc(names[name])}<small>Nguyên liệu thô</small></span><b>${format(n)}</b></div>`).join('') || '<div class="empty">Chưa có nguyên liệu trong túi.</div>';
   $('transactions').innerHTML = [...data.transactions].reverse().slice(0,6).map(r => `<div class="transaction"><span class="transaction-icon ${r.kind}">${r.kind === 'sale' ? '↗' : '↙'}</span><div><b>${r.kind === 'sale' ? 'Bán' : 'Mua'} ${format(r.quantity)} ${esc(names[r.item] || 'nguyên liệu')}</b><span>${esc(age(r.at))}</span></div><strong class="${r.kind}">${r.kind === 'sale' ? '+' : '−'}${format(r.silver, 2)}</strong></div>`).join('') || '<div class="empty">Chưa có giao dịch xác nhận.</div>';
   $('sale-visits').textContent = `${data.economy.saleVisits} lượt về bán`;
+  if ($('skill-progress')) {
+    const skills = data.skills;
+    $('bow-skill-state').textContent = !skills?.observed ? 'Chờ quan sát' : skills.bowQSelected ? 'Cung: đã chọn kỹ năng Q' : 'Cung: chờ xác nhận kỹ năng Q';
+    $('skill-progress').innerHTML = skills?.nodes?.length ? skills.nodes.map(row => `<div class="material-row"><span class="resource-icon">◇</span><span>${esc(row.name)}<small>${row.unlocked ? 'Đã mở khóa' : row.autoLearn ? 'Đang tự học' : 'Tích fame'}</small></span><b>${row.unlocked ? '✓' : row.progress === null ? '—' : `${format(100 * row.progress, 2)}%`}</b></div>`).join('') : '<div class="empty">Chưa có biên nhận kỹ năng.</div>';
+  }
   const stale = Date.now() - Date.parse(data.publishedAt) > 10 * 60 * 1000;
   $('sync-status').innerHTML = `<i></i>${stale ? 'Dữ liệu cũ' : 'Đã đồng bộ'}`; $('sync-status').classList.toggle('stale', stale);
   $('publication-status').textContent = `Bản dữ liệu ${age(data.publishedAt).toLowerCase()} · kiểm tra mỗi 60 giây · có thể trễ vài phút`;
