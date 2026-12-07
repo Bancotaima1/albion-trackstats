@@ -66,7 +66,7 @@ function render(data) {
   $('sale-visits').textContent = `${data.economy.saleVisits} lượt về bán`;
   const stale = Date.now() - Date.parse(data.publishedAt) > 10 * 60 * 1000;
   $('sync-status').innerHTML = `<i></i>${stale ? 'Dữ liệu cũ' : 'Đã đồng bộ'}`; $('sync-status').classList.toggle('stale', stale);
-  $('publication-status').textContent = `Nguồn gửi ${age(data.publishedAt).toLowerCase()} · tự cập nhật mỗi 60 giây`;
+  $('publication-status').textContent = `Bản dữ liệu ${age(data.publishedAt).toLowerCase()} · kiểm tra mỗi 60 giây · có thể trễ vài phút`;
   renderAccounts();
 }
 
